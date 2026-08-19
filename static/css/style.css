@@ -1,0 +1,298 @@
+body {
+    background-color: #f8f9fa;
+}
+
+h1 {
+    color: #0d6efd;
+    text-align: center;
+    margin-top: 50px;
+    font-size: 45px;
+}
+/* Hero Section */
+
+.hero{
+    background:#f8f9fa;
+    padding:80px 0;
+}
+
+.hero h1{
+    color:#212529;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:#555;
+    margin-bottom:30px;
+}
+
+.hero img{
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+/* Featured Courses */
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    height:220px;
+    object-fit:cover;
+}
+
+.card-title{
+    font-weight:bold;
+}
+
+/* Why Choose Us */
+
+.feature-box{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+}
+
+.feature-box i{
+    font-size:50px;
+}
+
+/* Statistics Section */
+
+.stats{
+    background:#0d6efd;
+}
+
+.stats h2{
+    font-weight:bold;
+}
+
+.stats i{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+/* Instructor Section */
+
+.instructor-card{
+    transition:0.3s;
+    border:none;
+    border-radius:15px;
+}
+
+.instructor-card:hover{
+    transform:translateY(-10px);
+}
+
+.instructor-card img{
+    object-fit:cover;
+    border:5px solid #0d6efd;
+}
+
+/* Testimonials */
+
+.testimonial-card{
+    border:none;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.testimonial-card:hover{
+    transform:translateY(-10px);
+}
+
+.testimonial-card img{
+    object-fit:cover;
+    border:4px solid #0d6efd;
+}
+
+/* Contact Section */
+
+form{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.form-control{
+    border-radius:10px;
+}
+
+.form-control:focus{
+    box-shadow:none;
+    border-color:#0d6efd;
+}
+
+/* Footer */
+
+.footer{
+    background:#212529;
+}
+
+.footer h3,
+.footer h5{
+    color:white;
+}
+
+.footer p,
+.footer li,
+.footer a{
+    color:#cccccc;
+}
+
+.footer a:hover{
+    color:#0d6efd;
+}
+
+.footer i{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.footer i:hover{
+    color:#0d6efd;
+}
+.sticky{
+
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+
+}
+/* Scroll To Top Button */
+
+#topBtn{
+
+    position:fixed;
+
+    bottom:30px;
+
+    right:30px;
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#0d6efd;
+
+    color:white;
+
+    font-size:25px;
+
+    cursor:pointer;
+
+    display:none;
+
+}
+/* Hero Animation */
+
+.hero-content {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+/* Course Card Hover */
+
+.course-card {
+
+    transition: 0.3s;
+
+}
+
+
+.course-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+
+}
+.btn {
+
+    transition: 0.3s;
+
+}
+
+
+.btn:hover {
+
+    transform: scale(1.05);
+
+}
+/* Scroll Animation */
+
+.hidden-section {
+
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.8s ease;
+
+}
+
+
+.show-section {
+
+    opacity: 1;
+    transform: translateY(0);
+
+}
+
+html {
+    scroll-behavior: smooth;
+}
+/* Mobile Responsive Improvements */
+
+@media(max-width:768px){
+
+    .hero h1{
+
+        font-size: 2rem;
+
+    }
+
+
+    .hero .btn{
+
+        margin-bottom:10px;
+
+    }
+
+
+    #topBtn{
+
+        right:15px;
+        bottom:15px;
+
+    }
+
+}

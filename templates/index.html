@@ -1,0 +1,838 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge Academy</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+    <!-- Navbar Start -->
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold" href="#">
+            SkillBridge Academy
+        </a>
+
+        <!-- Mobile Toggle Button -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="{% url 'home' %}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about' %}">About</a>
+                </li>
+
+                <li class="nav-item">
+                     <a class="nav-link" href="{% url 'courses' %}">
+                            Courses
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                     <a class="nav-link" href="#">Instructors</a>
+                </li>
+
+                <li class="nav-item">
+                     <a class="nav-link" href="#">Events</a>
+                </li>
+
+                <li class="nav-item">
+                     <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                </li>
+                {% if request.session.student_id %}
+                <li class="nav-item">
+                     <a class="nav-link" href="{% url 'dashboard' %}">
+                         Dashboard
+                     </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link">
+                         Welcome, {{ request.session.student_name }}
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'profile' %}">
+                         Profile
+                     </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'logout' %}">
+                         Logout
+                     </a>
+                </li>
+
+               {% else %}
+
+               <li class="nav-item">
+                 <a class="nav-link" href="{% url 'login' %}">
+                          Login
+                 </a>
+              </li>
+
+              <li class="nav-item">
+                  <a class="nav-link" href="{% url 'register' %}">
+                      Register
+                  </a>
+              </li>
+
+                 {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
+<!-- Hero Section -->
+<section id="home" class="hero py-5 hidden-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <!-- Left Side -->
+            <div class="col-lg-6">
+
+                <h1 class="display-4 fw-bold">
+                    Learn Skills That Build Your Career
+                </h1>
+
+                <p class="lead mt-3">
+                    Join thousands of students learning web development,
+                    Python, Django and Data Science from expert instructors.
+                </p>
+
+                <a href="#" class="btn btn-primary btn-lg me-3">
+                    Explore Courses
+                </a>
+
+                <a href="#" class="btn btn-outline-primary btn-lg">
+                    Contact Us
+                </a>
+
+            </div>
+
+            <!-- Right Side -->
+            <div class="col-lg-6 text-center">
+
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700"
+                     class="img-fluid rounded"
+                     alt="Students Learning">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Featured Courses -->
+<section id="courses" class="py-5 bg-light hidden-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Featured Courses</h2>
+            <p>Choose the course that matches your career goals.</p>
+        </div>
+
+        <div class="row">
+
+            <!-- Course 1 -->
+            <div class="col-md-4 mb-4">
+
+                <div class="card course-card">
+
+                    <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=600"
+                        class="card-img-top"
+                        alt="Python">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Python Programming
+                        </h5>
+
+                        <p class="card-text">
+                            Learn Python from beginner to advanced.
+                        </p>
+
+                        <p>⭐⭐⭐⭐⭐</p>
+
+                        <h5 class="text-primary">
+                            ₹2999
+                        </h5>
+
+                        <a href="#" class="btn btn-primary">
+                            Enroll Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Course 2 -->
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100 shadow">
+
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600"
+                        class="card-img-top"
+                        alt="Django">
+
+                    <div class="card-body">
+
+                        <h5>Django Development</h5>
+
+                        <p>
+                            Build powerful web applications using Django.
+                        </p>
+
+                        <p>⭐⭐⭐⭐⭐</p>
+
+                        <h5 class="text-primary">
+                            ₹3999
+                        </h5>
+
+                        <a href="#" class="btn btn-primary">
+                            Enroll Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Course 3 -->
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100 shadow">
+
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600"
+                        class="card-img-top"
+                        alt="Data Science">
+
+                    <div class="card-body">
+
+                        <h5>Data Science</h5>
+
+                        <p>
+                            Learn Data Science with real-world projects.
+                        </p>
+
+                        <p>⭐⭐⭐⭐⭐</p>
+
+                        <h5 class="text-primary">
+                            ₹4999
+                        </h5>
+
+                        <a href="#" class="btn btn-primary">
+                            Enroll Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Why Choose Us -->
+<section id="about" class="py-5 hidden-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Why Choose SkillBridge Academy?</h2>
+            <p>We help students achieve success with practical learning and expert guidance.</p>
+        </div>
+
+        <div class="row">
+
+            <!-- Box 1 -->
+            <div class="col-md-3 mb-4">
+
+                <div class="feature-box text-center">
+
+                    <i class="bi bi-book-half display-4 text-primary"></i>
+
+                    <h4 class="mt-3">
+                        Expert Trainers
+                    </h4>
+
+                    <p>
+                        Learn from experienced industry professionals.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Box 2 -->
+            <div class="col-md-3 mb-4">
+
+                <div class="feature-box text-center">
+
+                    <i class="bi bi-laptop display-4 text-success"></i>
+
+                    <h4 class="mt-3">
+                        Practical Learning
+                    </h4>
+
+                    <p>
+                        Build real-world projects during every course.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Box 3 -->
+            <div class="col-md-3 mb-4">
+
+                <div class="feature-box text-center">
+
+                    <i class="bi bi-award display-4 text-warning"></i>
+
+                    <h4 class="mt-3">
+                        Certification
+                    </h4>
+
+                    <p>
+                        Receive a certificate after successful completion.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Box 4 -->
+            <div class="col-md-3 mb-4">
+
+                <div class="feature-box text-center">
+
+                    <i class="bi bi-clock display-4 text-danger"></i>
+
+                    <h4 class="mt-3">
+                        Flexible Timing
+                    </h4>
+
+                    <p>
+                        Learn anytime with our flexible schedules.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Statistics Section -->
+<section class="stats py-5 bg-primary text-white hidden-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Our Achievements</h2>
+            <p>We are proud of what we have accomplished.</p>
+        </div>
+
+        <div class="row text-center">
+
+            <div class="col-md-3 mb-4">
+                <i class="bi bi-people-fill display-4"></i>
+                <h2 class="fw-bold mt-3 counter" data-target="10000">0</h2>
+                <p>Students</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <i class="bi bi-journal-bookmark-fill display-4"></i>
+                <h2 class="fw-bold mt-3 counter" data-target="150">0</h2>
+                <p>Courses</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <i class="bi bi-person-workspace display-4"></i>
+                <h2 class="fw-bold mt-3 counter" data-target="50">0</h2>
+                <p>Expert Trainers</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <i class="bi bi-trophy-fill display-4"></i>
+                <h2 class="fw-bold mt-3 counter" data-target="95">0</h2>
+                <p>Placement Rate</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Instructors Section -->
+<section id="instuctors" class="py-5 hidden-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Meet Our Expert Instructors</h2>
+            <p>Learn from experienced professionals.</p>
+        </div>
+
+        <div class="row">
+
+            <!-- Instructor 1 -->
+            <div class="col-md-3 mb-4">
+
+                <div class="card instructor-card text-center p-3 shadow">
+
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg"
+                         class="rounded-circle mx-auto"
+                         width="150"
+                         height="150"
+                         alt="Instructor">
+
+                    <div class="card-body">
+
+                        <h4>John Smith</h4>
+
+                        <p class="text-muted">
+                            Python Expert
+                        </p>
+
+                        <i class="bi bi-facebook text-primary fs-4 me-2"></i>
+                        <i class="bi bi-linkedin text-primary fs-4 me-2"></i>
+                        <i class="bi bi-twitter-x fs-4"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Instructor 2 -->
+            <div class="col-md-3 mb-4">
+
+                <div class="card instructor-card text-center p-3 shadow">
+
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg"
+                         class="rounded-circle mx-auto"
+                         width="150"
+                         height="150"
+                         alt="Instructor">
+
+                    <div class="card-body">
+
+                        <h4>Sarah Wilson</h4>
+
+                        <p class="text-muted">
+                            Data Science
+                        </p>
+
+                        <i class="bi bi-facebook text-primary fs-4 me-2"></i>
+                        <i class="bi bi-linkedin text-primary fs-4 me-2"></i>
+                        <i class="bi bi-twitter-x fs-4"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Instructor 3 -->
+            <div class="col-md-3 mb-4">
+
+                <div class="card instructor-card text-center p-3 shadow">
+
+                    <img src="https://randomuser.me/api/portraits/men/52.jpg"
+                         class="rounded-circle mx-auto"
+                         width="150"
+                         height="150"
+                         alt="Instructor">
+
+                    <div class="card-body">
+
+                        <h4>David Miller</h4>
+
+                        <p class="text-muted">
+                            Django Expert
+                        </p>
+
+                        <i class="bi bi-facebook text-primary fs-4 me-2"></i>
+                        <i class="bi bi-linkedin text-primary fs-4 me-2"></i>
+                        <i class="bi bi-twitter-x fs-4"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Instructor 4 -->
+            <div class="col-md-3 mb-4">
+
+                <div class="card instructor-card text-center p-3 shadow">
+
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                         class="rounded-circle mx-auto"
+                         width="150"
+                         height="150"
+                         alt="Instructor">
+
+                    <div class="card-body">
+
+                        <h4>Emma Johnson</h4>
+
+                        <p class="text-muted">
+                            UI/UX Designer
+                        </p>
+
+                        <i class="bi bi-facebook text-primary fs-4 me-2"></i>
+                        <i class="bi bi-linkedin text-primary fs-4 me-2"></i>
+                        <i class="bi bi-twitter-x fs-4"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Testimonials Section -->
+<section class="py-5 bg-light hidden-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">What Our Students Say</h2>
+            <p>Hear from our successful learners.</p>
+        </div>
+
+        <div class="row">
+
+            <!-- Testimonial 1 -->
+            <div class="col-md-4 mb-4">
+
+                <div class="card testimonial-card shadow p-4">
+
+                    <div class="text-center">
+
+                        <img src="https://randomuser.me/api/portraits/men/15.jpg"
+                             class="rounded-circle mb-3"
+                             width="100"
+                             height="100"
+                             alt="Student">
+
+                        <h5>Rahul Sharma</h5>
+
+                        <p class="text-warning fs-5">
+                            ★★★★★
+                        </p>
+
+                    </div>
+
+                    <p class="text-center">
+                        "The Python course was amazing. The instructors explained every concept clearly."
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="col-md-4 mb-4">
+
+                <div class="card testimonial-card shadow p-4">
+
+                    <div class="text-center">
+
+                        <img src="https://randomuser.me/api/portraits/women/28.jpg"
+                             class="rounded-circle mb-3"
+                             width="100"
+                             height="100"
+                             alt="Student">
+
+                        <h5>Anjali Nair</h5>
+
+                        <p class="text-warning fs-5">
+                            ★★★★★
+                        </p>
+
+                    </div>
+
+                    <p class="text-center">
+                        "The Django course helped me build my first web application successfully."
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="col-md-4 mb-4">
+
+                <div class="card testimonial-card shadow p-4">
+
+                    <div class="text-center">
+
+                        <img src="https://randomuser.me/api/portraits/men/55.jpg"
+                             class="rounded-circle mb-3"
+                             width="100"
+                             height="100"
+                             alt="Student">
+
+                        <h5>Arjun Kumar</h5>
+
+                        <p class="text-warning fs-5">
+                            ★★★★★
+                        </p>
+
+                    </div>
+
+                    <p class="text-center">
+                        "Excellent practical sessions and real-world projects. Highly recommended!"
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Contact Section -->
+<section id="contact" class="py-5 hidden-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">Contact Us</h2>
+
+            <p>Have questions? We'd love to hear from you.</p>
+
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+                <div id="formMessage"></div>
+
+                <form id="contactForm">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            class="form-control"
+                            placeholder="Enter your name">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            class="form-control"
+                            placeholder="Enter your email">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            id="subject"
+                            class="form-control"
+                            placeholder="Enter subject">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Message
+                        </label>
+
+                        <textarea
+                            id="message"
+                            class="form-control"
+                            rows="5"
+                            placeholder="Write your message here"></textarea>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-lg">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Footer -->
+<footer class="footer bg-dark text-white pt-5 pb-3">
+
+    <div class="container">
+
+        <div class="row">
+
+            <!-- About -->
+            <div class="col-md-4 mb-4">
+
+                <h3>SkillBridge Academy</h3>
+
+                <p>
+                    We provide quality online education in Python,
+                    Django, Data Science, and Web Development.
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-md-2 mb-4">
+
+                <h5>Quick Links</h5>
+
+                <ul class="list-unstyled">
+
+                    <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+
+                    <li><a href="#" class="text-white text-decoration-none"></a></li>
+
+                    <li><a href="#" class="text-white text-decoration-none">Courses</a></li>
+
+                    <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Courses -->
+            <div class="col-md-3 mb-4">
+
+                <h5>Popular Courses</h5>
+
+                <ul class="list-unstyled">
+
+                    <li>Python</li>
+                    <li>Django</li>
+                    <li>JavaScript</li>
+                    <li>Data Science</li>
+
+                </ul>
+
+            </div>
+
+            <!-- Follow Us -->
+            <div class="col-md-3 mb-4">
+
+                <h5>Follow Us</h5>
+
+                <i class="bi bi-facebook fs-3 me-3"></i>
+
+                <i class="bi bi-instagram fs-3 me-3"></i>
+
+                <i class="bi bi-linkedin fs-3 me-3"></i>
+
+                <i class="bi bi-youtube fs-3"></i>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            <p class="mb-0">
+                © 2026 SkillBridge Academy. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<button id="topBtn">
+    ↑
+</button>
+
+
+<!-- Custom JS -->
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

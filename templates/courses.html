@@ -1,0 +1,96 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses - SkillBridge Academy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <section class="py-5 bg-light hidden-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Featured Courses</h2>
+            <p>Choose the course that matches your career goals.</p>
+        </div>
+        <div class="container mt-4">
+
+    <form method="GET">
+
+        <div class="row">
+
+            <div class="col-md-10">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search Courses..."
+                    value="{{ request.GET.search }}">
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100">
+                    Search
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<hr>
+
+        <div class="row">
+
+
+    {% for course in courses %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card h-100 shadow">
+
+            <div class="card-body">
+
+                <h5>{{ course.name }}</h5>
+
+                <p>{{ course.description }}</p>
+
+                <p>
+                    ⭐ {{ course.rating }}/5
+                </p>
+
+                <h5 class="text-primary">
+                    ₹{{ course.price }}
+                </h5>
+
+               <a href="{% url 'enroll' course.id %}" class="btn btn-primary">
+                     Enroll Now
+               </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="col-12">
+    <div class="alert alert-warning text-center">
+        No courses found.
+    </div>
+</div>
+    {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
